@@ -154,4 +154,9 @@
 
     /* ---------- Year in footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---------- Download CV (print to PDF) ---------- */
+    window.downloadCV = function () {
+        window.print();
+    };
 })();
