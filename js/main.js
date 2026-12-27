@@ -173,8 +173,17 @@
     /* ---------- Year in footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* ---------- Download CV (print to PDF) ---------- */
+    /* ---------- Download CV (professional CV print view) ---------- */
     window.downloadCV = function () {
-        window.print();
+        const cvWindow = window.open('cv-print.html', '_blank', 'width=800,height=1000');
+        if (cvWindow) {
+            cvWindow.onload = () => {
+                cvWindow.print();
+                cvWindow.onafterprint = () => cvWindow.close();
+            };
+        } else {
+            // Fallback if popup is blocked
+            window.location.href = 'cv-print.html';
+        }
     };
 })();
