@@ -819,6 +819,8 @@ footer {
         color: #000 !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .theme-toggle,
@@ -832,18 +834,19 @@ footer {
     }
 
     .section {
-        padding: 0;
-        margin: 0;
-        page-break-inside: avoid;
+        padding: 0 !important;
+        margin: 0 !important;
+        page-break-inside: auto;
     }
 
     .hero {
-        min-height: auto;
-        padding: 1rem 0 0.5rem;
+        min-height: 0 !important;
+        padding: 0.2rem 0 0.1rem !important;
     }
 
     .hero-name {
-        font-size: 2rem;
+        font-size: 2rem !important;
+        margin: 0 !important;
     }
 
     .timeline::before {
@@ -851,15 +854,22 @@ footer {
     }
 
     .timeline-item {
-        padding-left: 0;
-        margin-bottom: 1.5rem;
-        page-break-inside: avoid;
+        padding-left: 0 !important;
+        margin-bottom: 0.5rem !important;
+        page-break-inside: auto;
     }
 
     .timeline-content {
-        border: none;
-        box-shadow: none;
-        padding: 0;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .project-card,
+    .edu-card,
+    .award-card {
+        margin-bottom: 0 !important;
+        padding: 0.5rem !important;
     }
 
     .reveal,
@@ -870,9 +880,48 @@ footer {
         transform: none !important;
     }
 
+    .project-card h3,
+    .edu-card h3,
+    .award-card h3 {
+        font-size: 1rem !important;
+    }
+
+    .project-card p,
+    .edu-card .date,
+    .award-card .date {
+        font-size: 0.8rem !important;
+    }
+
+    .skill-list {
+        gap: 0.2rem !important;
+    }
+
+    .skill-tag {
+        font-size: 0.7rem !important;
+        padding: 0.2rem 0.4rem !important;
+    }
+
+    .nav-links a,
+    .nav-links li {
+        margin: 0 !important;
+        padding: 0.4rem 0.6rem !important;
+    }
+
+    .about-content {
+        font-size: 0.9rem !important;
+    }
+
     a {
         text-decoration: none;
-        color: #000;
+        color: #000 !important;
+    }
+
+    /* Reduce gap between grid items */
+    .projects-grid,
+    .skills-grid,
+    .awards-grid,
+    .edu-grid {
+        gap: 0.3rem !important;
     }
 }
 
