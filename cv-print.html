@@ -239,8 +239,20 @@
 
         /* ---------- Education ---------- */
         .cv-education-item {
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             page-break-inside: avoid;
+            padding: 8px 10px;
+            border-left: 3px solid #2563eb;
+            background: #fafafa;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .cv-edu-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .cv-edu-degree {
@@ -254,39 +266,77 @@
             font-size: 9px;
             color: #2563eb;
             font-weight: 600;
-            margin-bottom: 2px;
         }
 
         .cv-edu-date {
-            font-size: 8.5px;
+            font-size: 8px;
             color: #6b7280;
             font-style: italic;
+            font-weight: 600;
+            text-align: right;
+            min-width: 90px;
         }
 
         /* ---------- Awards ---------- */
-        .cv-award-item {
-            margin-bottom: 7px;
+        .cv-awards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
             page-break-inside: avoid;
+        }
+
+        .cv-award-item {
+            margin-bottom: 0;
+            page-break-inside: avoid;
+            padding: 6px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .cv-award-item::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background: #2563eb;
+            border-radius: 0 2px 2px 0;
         }
 
         .cv-award-title {
             font-size: 9.5px;
             font-weight: 700;
             color: #111827;
-            margin-bottom: 1px;
-        }
-
-        .cv-award-company {
-            font-size: 8.5px;
-            color: #2563eb;
-            font-weight: 600;
             margin-bottom: 2px;
         }
 
-        .cv-award-date {
+        .cv-award-company {
             font-size: 8px;
             color: #2563eb;
-            font-weight: 700;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .cv-award-date {
+            font-size: 7.5px;
+            color: #6b7280;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        @media print {
+            .cv-education-item,
+            .cv-award-item {
+                background: #ffffff !important;
+            }
+
+            .cv-award-item {
+                border-color: #d1d5db !important;
+            }
         }
 
         /* ---------- Print specific ---------- */
@@ -526,15 +576,23 @@
         <h2 class="cv-section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
 
         <div class="cv-education-item">
-            <div class="cv-edu-degree">Master in Computer Application</div>
-            <div class="cv-edu-institution">IIMT College of Engineering · Greater Noida, India</div>
-            <div class="cv-edu-date">08/2016 – 06/2018</div>
+            <div class="cv-edu-row">
+                <div>
+                    <div class="cv-edu-degree">Master in Computer Application</div>
+                    <div class="cv-edu-institution">IIMT College of Engineering · Greater Noida, India</div>
+                </div>
+                <div class="cv-edu-date">08/2016 – 06/2018</div>
+            </div>
         </div>
 
         <div class="cv-education-item">
-            <div class="cv-edu-degree">Bachelor in Computer Application</div>
-            <div class="cv-edu-institution">Rakshpal Bahadur Management Institute · Greater Noida, India</div>
-            <div class="cv-edu-date">08/2013 – 05/2016</div>
+            <div class="cv-edu-row">
+                <div>
+                    <div class="cv-edu-degree">Bachelor in Computer Application</div>
+                    <div class="cv-edu-institution">Rakshpal Bahadur Management Institute · Greater Noida, India</div>
+                </div>
+                <div class="cv-edu-date">08/2013 – 05/2016</div>
+            </div>
         </div>
     </section>
 
@@ -542,34 +600,38 @@
     <section class="cv-section">
         <h2 class="cv-section-title"><i class="fas fa-trophy"></i> Awards</h2>
 
-        <div class="cv-award-item">
-            <div class="cv-award-title">Pride of the Project</div>
-            <div class="cv-award-company">GlobalLogic · Odigo</div>
-            <div class="cv-award-date">07/2023</div>
-        </div>
+        <div class="cv-awards-grid">
 
-        <div class="cv-award-item">
-            <div class="cv-award-title">The League Extraordinaire — 2022-23</div>
-            <div class="cv-award-company">GlobalLogic</div>
-            <div class="cv-award-date">01/2023</div>
-        </div>
+            <div class="cv-award-item">
+                <div class="cv-award-title">Pride of the Project</div>
+                <div class="cv-award-company">GlobalLogic · Odigo</div>
+                <div class="cv-award-date">07/2023</div>
+            </div>
 
-        <div class="cv-award-item">
-            <div class="cv-award-title">Spot Award</div>
-            <div class="cv-award-company">GlobalLogic</div>
-            <div class="cv-award-date">07/2024, 11/2023, 11/2021, 03/2021</div>
-        </div>
+            <div class="cv-award-item">
+                <div class="cv-award-title">The League Extraordinaire — 2022-23</div>
+                <div class="cv-award-company">GlobalLogic</div>
+                <div class="cv-award-date">01/2023</div>
+            </div>
 
-        <div class="cv-award-item">
-            <div class="cv-award-title">Einstein Award</div>
-            <div class="cv-award-company">Sopra Steria</div>
-            <div class="cv-award-date">08/2020</div>
-        </div>
+            <div class="cv-award-item">
+                <div class="cv-award-title">Spot Award</div>
+                <div class="cv-award-company">GlobalLogic</div>
+                <div class="cv-award-date">07/2024 · 11/2023 · 11/2021 · 03/2021</div>
+            </div>
 
-        <div class="cv-award-item">
-            <div class="cv-award-title">Solitaire Award</div>
-            <div class="cv-award-company">Sopra Steria</div>
-            <div class="cv-award-date">05/2019</div>
+            <div class="cv-award-item">
+                <div class="cv-award-title">Einstein Award</div>
+                <div class="cv-award-company">Sopra Steria</div>
+                <div class="cv-award-date">08/2020</div>
+            </div>
+
+            <div class="cv-award-item">
+                <div class="cv-award-title">Solitaire Award</div>
+                <div class="cv-award-company">Sopra Steria</div>
+                <div class="cv-award-date">05/2019</div>
+            </div>
+
         </div>
     </section>
 
