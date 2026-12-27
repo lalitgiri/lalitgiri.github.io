@@ -53,6 +53,14 @@ body {
     line-height: 1.6;
     transition: background 0.3s ease, color 0.3s ease;
     min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* fixed backgrounds perform poorly on mobile (iOS Safari) */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
 }
 
 /* ---------- Navbar ---------- */
@@ -71,6 +79,12 @@ body {
     justify-content: space-between;
     align-items: center;
     box-sizing: border-box;
+}
+
+.navbar.scrolled {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    box-shadow: var(--shadow);
 }
 
 .navbar-inner {
@@ -215,9 +229,53 @@ body {
     text-decoration: none;
 }
 
-/* Show dropdown on hover */
-.dropdown:hover .dropdown-content {
-    display: block;
+/* Show dropdown on hover - desktop only */
+@media (min-width: 769px) and (hover: hover) {
+    .dropdown:hover .dropdown-content,
+    .dropdown .dropdown-content.open {
+        display: block;
+    }
+}
+
+/* Mobile: show dropdown on click */
+@media (max-width: 768px) {
+    .dropdown .dropdown-content {
+        position: fixed;
+        right: 0;
+        top: 100%;
+        height: calc(100vh - 6.2rem);
+        width: 100%;
+        max-width: 280px;
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        padding: 1rem;
+        box-shadow: var(--shadow-lg);
+        z-index: 1001;
+        display: none;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .dropdown .dropdown-content.open {
+        display: flex;
+    }
+
+    .dropdown-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .dropdown-btn i {
+        font-size: 1.2rem;
+    }
+
+    .dropdown-item {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        justify-content: center;
+    }
 }
 
 /* ---------- Hero (download button removed) ---------- */
@@ -258,13 +316,6 @@ body {
     flex-wrap: wrap;
     gap: 0.8rem;
     margin-bottom: 0.3rem;
-}
-
-.hero-content {
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 0;
 }
 
 .hero-name {
@@ -827,6 +878,30 @@ footer {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
+    .navbar {
+        padding: 0.6rem 1rem;
+    }
+
+    .navbar.scrolled {
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+
+    .navbar-inner {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .hero-content {
+        padding: 0 1rem;
+    }
+
     .hero-name {
         font-size: 2.2rem;
     }
@@ -834,9 +909,10 @@ footer {
     .nav-links {
         position: fixed;
         right: -100%;
-        top: 70px;
-        width: 60%;
-        height: calc(100vh - 70px);
+        top: 60px;
+        width: 70%;
+        max-width: 320px;
+        height: calc(100vh - 60px);
         background: var(--surface-color);
         flex-direction: column;
         align-items: center;
@@ -856,6 +932,8 @@ footer {
 
     .burger {
         display: block;
+        margin-left: 0.75rem;
+        flex-shrink: 0;
     }
 
     .hero-contact {
@@ -870,6 +948,32 @@ footer {
 
     .section-title {
         font-size: 1.4rem;
+    }
+
+    /* Larger touch targets for nav links on mobile */
+    .nav-links a {
+        font-size: 1rem;
+        padding: 0.8rem 1rem;
+        display: block;
+    }
+
+    /* Tighter timeline on narrow screens */
+    .timeline::before {
+        left: 1rem;
+    }
+
+    .timeline-item {
+        padding-left: 2rem;
+    }
+
+    /* About text shouldn't be pushed so far right on phones */
+    .about-content {
+        padding-left: 0;
+        font-size: 1rem;
+    }
+
+    .about-content p {
+        font-size: 1rem;
     }
 }
 
