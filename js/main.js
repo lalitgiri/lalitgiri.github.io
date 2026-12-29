@@ -7,6 +7,8 @@
 
     /* ---------- Theme toggle (from dropdown) ---------- */
     const themeDropdownBtn = document.getElementById('themeDropdownBtn');
+    const dropdownBtn = document.getElementById('dropdownBtn');
+    const dropdownContent = document.getElementById('dropdownContent');
     const html = document.documentElement;
     const storedTheme = localStorage.getItem('cv-theme');
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -30,8 +32,8 @@
     themeDropdownBtn.addEventListener('click', () => {
         toggleTheme();
         // Close dropdown after clicking theme
-        const dropdownContent = document.getElementById('dropdownContent');
-        if (dropdownContent) dropdownContent.style.display = 'none';
+        dropdownContent.classList.remove('open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
     });
 
     /* ---------- Navbar scroll effect ---------- */
@@ -62,7 +64,13 @@
     function toggleMenu() {
         const isOpen = navLinks.classList.toggle('active');
         setBurgerLines(isOpen);
-        // Lock body scroll while the mobile menu is open
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        // Keep the mobile panels mutually exclusive and lock body scroll while open.
+        if (isOpen) {
+            dropdownContent.classList.remove('open');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
+        }
         document.body.style.overflow = isOpen ? 'hidden' : '';
     }
 
@@ -76,6 +84,8 @@
         item.addEventListener('click', () => {
             navLinks.classList.remove('active');
             setBurgerLines(false);
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open navigation menu');
             document.body.style.overflow = '';
         });
     });
@@ -86,6 +96,8 @@
             !navLinks.contains(e.target) && !burger.contains(e.target)) {
             navLinks.classList.remove('active');
             setBurgerLines(false);
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open navigation menu');
             document.body.style.overflow = '';
         }
     });
@@ -95,23 +107,31 @@
         if (window.innerWidth > 768 && navLinks.classList.contains('active')) {
             navLinks.classList.remove('active');
             setBurgerLines(false);
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open navigation menu');
             document.body.style.overflow = '';
         }
     });
 
     /* ---------- Dropdown menu ---------- */
-    const dropdownBtn = document.getElementById('dropdownBtn');
-    const dropdownContent = document.getElementById('dropdownContent');
-
     dropdownBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        dropdownContent.classList.toggle('open');
+        const isOpen = dropdownContent.classList.toggle('open');
+        dropdownBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen && navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            setBurgerLines(false);
+            burger.setAttribute('aria-expanded', 'false');
+            burger.setAttribute('aria-label', 'Open navigation menu');
+            document.body.style.overflow = '';
+        }
     });
 
     // Close dropdown when clicking outside
     document.addEventListener('click', (e) => {
         if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
             dropdownContent.classList.remove('open');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -119,6 +139,7 @@
     dropdownContent.querySelectorAll('.dropdown-item').forEach((item) => {
         item.addEventListener('click', () => {
             dropdownContent.classList.remove('open');
+            dropdownBtn.setAttribute('aria-expanded', 'false');
         });
     });
 
@@ -164,7 +185,9 @@
                 document.querySelectorAll('.nav-links a').forEach((link) => {
                     link.classList.remove('active');
                 });
-                const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
+                const directLink = document.querySelector(`.nav-links a[href="#${id}"]`);
+                const navId = directLink ? id : section.closest('.credentials')?.id;
+                const activeLink = navId ? document.querySelector(`.nav-links a[href="#${navId}"]`) : null;
                 if (activeLink) activeLink.classList.add('active');
             }
         });
@@ -173,17 +196,160 @@
     /* ---------- Year in footer ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* ---------- Download CV (professional CV print view) ---------- */
-    window.downloadCV = function () {
-        const cvWindow = window.open('cv-print.html', '_blank', 'width=800,height=1000');
-        if (cvWindow) {
-            cvWindow.onload = () => {
-                cvWindow.print();
-                cvWindow.onafterprint = () => cvWindow.close();
+    /* ---------- Download CV as PDF ---------- */
+    const cvPdfScript = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    let cvPdfInProgress = false;
+
+    function loadScript(src, targetDocument) {
+        return new Promise((resolve, reject) => {
+            const script = targetDocument.createElement('script');
+            const timeoutId = window.setTimeout(() => {
+                script.remove();
+                reject(new Error('PDF generator loading timed out'));
+            }, 15000);
+
+            script.src = src;
+            script.onload = () => {
+                window.clearTimeout(timeoutId);
+                resolve();
             };
-        } else {
-            // Fallback if popup is blocked
-            window.location.href = 'cv-print.html';
+            script.onerror = () => {
+                window.clearTimeout(timeoutId);
+                reject(new Error('PDF generator could not load from cdnjs. Check the network or content security policy.'));
+            };
+            targetDocument.head.appendChild(script);
+        });
+    }
+
+    let cvDownloadStatusTimer;
+
+    function updateCVDownloadStatus(message, state) {
+        const status = document.getElementById('cvDownloadStatus');
+        const statusText = document.getElementById('cvDownloadStatusText');
+        if (!status || !statusText) return;
+
+        window.clearTimeout(cvDownloadStatusTimer);
+        statusText.textContent = message;
+        status.hidden = false;
+        status.classList.toggle('is-error', state === 'error');
+        status.classList.toggle('is-success', state === 'success');
+
+        const spinner = status.querySelector('.cv-download-spinner');
+        if (spinner) spinner.hidden = state !== 'loading';
+
+        if (state !== 'loading') {
+            cvDownloadStatusTimer = window.setTimeout(() => {
+                status.hidden = true;
+            }, state === 'error' ? 10000 : 3500);
+        }
+    }
+
+    async function loadCVPreviewFrame() {
+        const previewUrl = new URL('cv-print.html', document.baseURI);
+        const response = await fetch(previewUrl);
+        if (!response.ok) throw new Error(`CV preview request failed (${response.status})`);
+        const previewMarkup = await response.text();
+
+        return new Promise((resolve, reject) => {
+            const frame = document.createElement('iframe');
+            let timeoutId;
+            let settled = false;
+
+            frame.title = 'CV PDF renderer';
+            frame.tabIndex = -1;
+            frame.setAttribute('aria-hidden', 'true');
+            frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0;pointer-events:none;';
+
+            const fail = (message) => {
+                if (settled) return;
+                settled = true;
+                window.clearTimeout(timeoutId);
+                frame.remove();
+                reject(new Error(message));
+            };
+
+            const handleLoad = () => {
+                if (!frame.contentDocument?.querySelector('.cv-container')) return;
+                settled = true;
+                window.clearTimeout(timeoutId);
+                frame.removeEventListener('load', handleLoad);
+                resolve(frame);
+            };
+
+            frame.addEventListener('load', handleLoad);
+            frame.addEventListener('error', () => fail('CV preview could not be loaded'));
+            timeoutId = window.setTimeout(() => fail('CV preview loading timed out'), 12000);
+            frame.srcdoc = previewMarkup;
+            document.body.appendChild(frame);
+        });
+    }
+
+    window.downloadCV = async function () {
+        if (cvPdfInProgress) return;
+        if (window.location.protocol === 'file:') {
+            updateCVDownloadStatus('PDF download requires HTTP/HTTPS. Open the site through localhost or GitHub Pages.', 'error');
+            return;
+        }
+
+        cvPdfInProgress = true;
+        updateCVDownloadStatus('Preparing your CV PDF…', 'loading');
+
+        const downloadButtons = document.querySelectorAll('[data-download-cv]');
+        downloadButtons.forEach((button) => {
+            button.disabled = true;
+            button.setAttribute('aria-busy', 'true');
+        });
+
+        let frame;
+        try {
+            frame = await loadCVPreviewFrame();
+            const cvDocument = frame.contentDocument;
+            const cvWindow = frame.contentWindow;
+            const cvContainer = cvDocument?.querySelector('.cv-container');
+            if (!cvDocument || !cvWindow || !cvContainer) {
+                throw new Error('CV preview content could not be found');
+            }
+
+            updateCVDownloadStatus('Generating your PDF…', 'loading');
+
+            if (typeof cvWindow.html2pdf !== 'function') {
+                await loadScript(cvPdfScript, cvDocument);
+            }
+            if (typeof cvWindow.html2pdf !== 'function') {
+                throw new Error('PDF generator loaded without exposing its API');
+            }
+            if (cvDocument.fonts?.ready) {
+                await cvDocument.fonts.ready;
+            }
+
+            const contentHeight = Math.max(
+                cvDocument.documentElement.scrollHeight,
+                cvDocument.body.scrollHeight,
+                cvContainer.scrollHeight
+            );
+            frame.style.height = `${contentHeight}px`;
+
+            const options = {
+                margin: [10, 10, 10, 10],
+                filename: 'Lalit_Giri_CV.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, logging: false, letterRendering: true, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            await cvWindow.html2pdf().set(options).from(cvContainer).save();
+            updateCVDownloadStatus('Your PDF download has started.', 'success');
+        } catch (err) {
+            console.error('PDF generation failed:', err);
+            const reason = err && err.message ? err.message : String(err);
+            updateCVDownloadStatus(`PDF download failed: ${reason}`, 'error');
+        } finally {
+            if (frame) frame.remove();
+            downloadButtons.forEach((button) => {
+                button.disabled = false;
+                button.removeAttribute('aria-busy');
+            });
+            cvPdfInProgress = false;
         }
     };
 })();

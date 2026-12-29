@@ -4,304 +4,350 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lalit Giri — Senior Software Engineer</title>
-    <meta name="description" content="Full-Stack Developer | Angular | Java | Spring Boot">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
+    <meta name="description" content="Senior Software Engineer with 8+ years building enterprise web applications with Angular, React, Java, Spring Boot, and Node.js.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self';">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="vendor/font-awesome/css/all.min.css">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <!-- Primary navigation -->
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="navbar-inner">
-            <!-- Menu items on left -->
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
+            <a class="logo" href="#top" aria-label="Lalit Giri home">LG<span class="logo-dot">.</span></a>
+
+            <ul class="nav-links" id="primaryNav">
+                <li><a href="#about">Summary</a></li>
+                <li><a href="#skills">Expertise</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#awards">Awards</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <!-- Right side: Logo + Dropdown -->
             <div class="header-right">
-                <div class="logo">LG<span class="logo-dot">.</span></div>
-
                 <div class="dropdown">
-                    <button class="dropdown-btn" id="dropdownBtn" aria-label="Options menu">
-                        <i class="fas fa-ellipsis-v"></i>
+                    <button class="dropdown-btn" id="dropdownBtn" aria-label="Options menu" aria-expanded="false" aria-controls="dropdownContent">
+                        <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
                     </button>
                     <div class="dropdown-content" id="dropdownContent">
-                        <a href="#" class="dropdown-item" onclick="event.preventDefault(); downloadCV();">
-                            <i class="fas fa-download"></i> Download CV
+                        <button class="dropdown-item" type="button" data-download-cv aria-label="Download CV as PDF" onclick="downloadCV()">
+                            <i class="fas fa-download" aria-hidden="true"></i> Download CV
+                        </button>
+                        <a class="dropdown-item" href="cv-print.html" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-eye" aria-hidden="true"></i> Preview CV
                         </a>
                         <button class="dropdown-item" id="themeDropdownBtn" aria-label="Toggle theme">
-                            <i class="fas fa-moon"></i> Toggle Theme
+                            <i class="fas fa-moon" aria-hidden="true"></i> Toggle Theme
                         </button>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="burger" id="burger">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
+            <button class="burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </button>
         </div>
     </nav>
 
     <!-- Hero -->
-    <header class="hero">
+    <header class="hero" id="top">
         <div class="hero-content">
-            <div class="hero-header">
-                <h1 class="hero-name">Lalit Giri</h1>
-                <div class="hero-social">
-                    <a href="https://linkedin.com/in/lalit-g-268510135" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/lalitgiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <div class="hero-main">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow">Senior Software Engineer <span>8+ years of experience</span></p>
+                    <h1 class="hero-name">Lalit Giri</h1>
+                    <p class="hero-title">Building dependable software, from interface to backend.</p>
+                    <p class="hero-subtitle">Frontend-focused full-stack engineer delivering enterprise web applications with Angular, React, Java, Spring Boot, and Node.js.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">Explore project work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <button class="btn btn-secondary" type="button" data-download-cv aria-label="Download CV as PDF" onclick="downloadCV()"><i class="fas fa-file-download" aria-hidden="true"></i> Download CV</button>
+                    </div>
                 </div>
+
+                <aside class="hero-snapshot" aria-label="Engineering snapshot">
+                    <p class="snapshot-label">Engineering snapshot</p>
+                    <div class="snapshot-row"><span>Frontend</span><strong>Angular · ReactJS</strong></div>
+                    <div class="snapshot-row"><span>Backend</span><strong>Java · Spring Boot · Node.js / NestJS</strong></div>
+                    <div class="snapshot-row"><span>Architecture</span><strong>Micro-frontends · Microservices</strong></div>
+                    <div class="snapshot-row"><span>AI Engineering</span><strong>Skills · Agents · E2E Pipelines</strong></div>
+                </aside>
             </div>
-            <p class="hero-title">Senior Software Engineer</p>
-            <p class="hero-subtitle">Full-Stack Developer · 8+ Years · Angular • ReactJS • NodeJS • Java • Spring Boot • Microservices · AI-Assisted Development (Claude Code, GitHub Copilot)</p>
-            <div class="hero-contact">
-                <span><i class="fas fa-envelope"></i> lalitgiri1711@gmail.com</span>
-                <span><i class="fas fa-phone"></i> +91-9555104600</span>
-                <span><i class="fas fa-map-marker-alt"></i> Dadri (Greater Noida), India</span>
+
+            <div class="hero-bottom">
+                <div class="hero-contact">
+                    <a href="mailto:lalitgiri1711@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> lalitgiri1711@gmail.com</a>
+                    <a href="tel:+919555104600"><i class="fas fa-phone" aria-hidden="true"></i> +91-9555104600</a>
+                    <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dadri (Greater Noida), India</span>
+                </div>
+                <div class="hero-social" aria-label="Professional profiles">
+                    <a href="https://linkedin.com/in/lalit-g-268510135" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="https://github.com/lalitgiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- About -->
+    <!-- Professional Summary -->
     <section id="about" class="section about">
-        <h2 class="section-title"><span class="section-number">01</span>About Me</h2>
-        <div class="about-content">
-            <p>Full-Stack Developer with <strong>8+ years of experience</strong>. Specialized in <strong>Angular</strong> of hands-on front-end development, creating dynamic, responsive UIs. Proficient in <strong>Java and Spring Boot</strong> with back-end experience, focusing on microservices and scalable applications.</p>
-            <p>Practicing modern AI-assisted development with <strong>Claude Code</strong> and <strong>GitHub Copilot</strong> to accelerate feature delivery, and experienced in writing <strong>Playwright end-to-end automation test cases</strong> for reliable web UI verification.</p>
-            <p>A strong problem-solver and team player, committed to continuous learning and staying updated with industry trends.</p>
+        <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Professional Summary</h2>
+        <div class="summary-layout">
+            <div class="about-content">
+                <p class="summary-lead">Frontend-focused Senior Software Engineer with <strong>8+ years of experience</strong> delivering enterprise web applications across data management, homecare, contact-center, and financial-services domains.</p>
+                <p>Core experience includes <strong>Angular</strong>, React, and backend development with <strong>Java/Spring Boot</strong>, with familiarity in Node.js and NestJS.</p>
+                <p>Practicing modern AI-assisted development with Claude Code and GitHub Copilot to accelerate feature delivery. Experienced in writing Playwright end-to-end tests for reliable web UI verification.</p>
+                <p>I bring a problem-solving mindset, collaborate effectively with teams, and stay committed to continuous learning and staying current with industry trends.</p>
+            </div>
+            <aside class="summary-highlights">
+                <p class="summary-kicker">How I contribute</p>
+                <ul>
+                    <li><span aria-hidden="true">•</span><div><strong>Composable interfaces</strong><p>Modular frontends, shared components, and documented UI patterns.</p></div></li>
+                    <li><span aria-hidden="true">•</span><div><strong>Performance with purpose</strong><p>Reusable solutions shaped around application performance and build size.</p></div></li>
+                    <li><span aria-hidden="true">•</span><div><strong>Quality in delivery</strong><p>Testable workflows backed by practical end-to-end coverage.</p></div></li>
+                </ul>
+            </aside>
         </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section experience">
-        <h2 class="section-title"><span class="section-number">02</span>Work Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <h3>Perforce Software (Delphix)</h3>
-                    <h4>Senior Software Engineer 1</h4>
-                    <p class="date">05/2025 – Present · Noida</p>
-                    <p class="project"><strong>Project:</strong> Delphix (DCT core)</p>
-                    <ul>
-                        <li>Frontend development with Angular 20.</li>
-                        <li>AI-assisted development using <strong>Claude Code</strong> for feature implementation and <strong>GitHub Copilot</strong> for code suggestions, accelerating delivery on the Delphix DCT core product.</li>
-                        <li>Wrote <strong>Playwright end-to-end automation test cases</strong> to verify critical web UI flows and prevent regressions.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <h3>GlobalLogic</h3>
-                    <h4>Senior Software Engineer</h4>
-                    <p class="date">12/2020 – 05/2025 · Noida, India</p>
-                    <p class="project"><strong>Project:</strong> HHAeXchange · Odigo Supervision</p>
-                    <ul>
-                        <li>Frontend development with Angular 18.</li>
-                        <li>Implemented micro-frontend using module-federation and Nx.</li>
-                        <li>Created a reusable composable component library using Angular and Storybook for documentation.</li>
-                        <li>Frontend development with Angular 12.</li>
-                        <li>Developed reusable data-table to optimize performance and build size.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <h3>Sopra Steria</h3>
-                    <h4>Software Engineer</h4>
-                    <p class="date">07/2019 – 12/2020 · Noida, India</p>
-                    <p class="project"><strong>Project:</strong> AML (Anti Money Laundering) · RPA Web App</p>
-                    <ul>
-                        <li>Front-end development with Angular 9; back-end with Java and Spring Boot.</li>
-                        <li>Developed reusable components to optimize build size.</li>
-                        <li>Implemented authentication via EIDP.</li>
-                        <li>Front-end development with Angular 7.</li>
-                        <li>Developed drag &amp; drop solution for complex business scenarios with rules and decision trees.</li>
-                        <li>Created multifaceted views for graphical representation of client data including time sequence bar charts.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-content">
-                    <h3>Sopra Steria</h3>
-                    <h4>Engineer Trainee</h4>
-                    <p class="date">01/2018 – 07/2019 · Noida, India</p>
-                    <p class="project"><strong>Project:</strong> PCF In LiYCA · Valleto · Operations Management</p>
-                    <ul>
-                        <li>Front-end development with Angular 6; back-end with Java and Spring Boot.</li>
-                        <li>Created UI/UX elements as per client wireframes.</li>
-                        <li>UI/UX development with Angular 6.</li>
-                        <li>Front-end development with Angular 5; back-end using Java and Spring Boot.</li>
-                        <li>Helped design the architecture; performed user story analysis to gather requirements.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section projects">
-        <h2 class="section-title"><span class="section-number">03</span>Highlighted Projects</h2>
-        <div class="projects-grid">
-            <article class="project-card reveal">
-                <h3>Delphix (DCT core)</h3>
-                <p>Frontend development with Angular 20.</p>
-                <div class="tech-tags">
-                    <span>Angular 20</span>
-                </div>
-            </article>
-            <article class="project-card reveal">
-                <h3>HHAeXchange</h3>
-                <p>Frontend development with Angular 18. Implemented micro-frontend using module-federation and Nx. Created a reusable composable component library using Angular and Storybook.</p>
-                <div class="tech-tags">
-                    <span>Angular 18</span>
-                    <span>Module Federation</span>
-                    <span>Nx</span>
-                    <span>Storybook</span>
-                </div>
-            </article>
-            <article class="project-card reveal">
-                <h3>Odigo Supervision</h3>
-                <p>Frontend development with Angular 12. Developed reusable data-table to optimize performance and build size.</p>
-                <div class="tech-tags">
-                    <span>Angular 12</span>
-                    <span>Data Table</span>
-                </div>
-            </article>
-            <article class="project-card reveal">
-                <h3>AML (Anti Money Laundering)</h3>
-                <p>Front-end with Angular 9; back-end with Java and Spring Boot. Developed reusable components to optimize build size. Implemented authentication via EIDP.</p>
-                <div class="tech-tags">
-                    <span>Angular 9</span>
-                    <span>Java</span>
-                    <span>Spring Boot</span>
-                    <span>EIDP</span>
-                </div>
-            </article>
-            <article class="project-card reveal">
-                <h3>RPA Web App (Evaluation Tool)</h3>
-                <p>Front-end development with Angular 7. Developed drag &amp; drop solution for complex business scenarios with rules and decision trees. Created graphical views including time sequence bar charts.</p>
-                <div class="tech-tags">
-                    <span>Angular 7</span>
-                    <span>Drag & Drop</span>
-                    <span>Charts</span>
-                </div>
-            </article>
-            <article class="project-card reveal">
-                <h3>PCF In LiYCA</h3>
-                <p>Front-end development with Angular 6. Back-end with Java and Spring Boot. Created UI/UX elements as per client wireframes.</p>
-                <div class="tech-tags">
-                    <span>Angular 6</span>
-                    <span>Java</span>
-                    <span>Spring Boot</span>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section skills reveal">
-        <h2 class="section-title"><span class="section-number">04</span>Skills</h2>
+    <!-- Technical Expertise -->
+    <section id="skills" class="section skills">
+        <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Technical Expertise</h2>
         <div class="skills-grid">
             <div class="skill-category">
-                <h3>Front-End</h3>
+                <h3>Frontend Engineering</h3>
                 <div class="skill-list">
                     <span class="skill-tag">Angular</span>
-                    <span class="skill-tag">HTML / CSS / SCSS</span>
-                    <span class="skill-tag">JavaScript</span>
                     <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML / CSS / SCSS</span>
+                    <span class="skill-tag">Bootstrap</span>
                 </div>
             </div>
             <div class="skill-category">
-                <h3>Back-End</h3>
+                <h3>Backend &amp; Integration</h3>
                 <div class="skill-list">
                     <span class="skill-tag">Java</span>
                     <span class="skill-tag">Spring Boot</span>
                     <span class="skill-tag">Node.js / NestJS</span>
-                    <span class="skill-tag">Micro-services</span>
-                    <span class="skill-tag">RestApi</span>
+                    <span class="skill-tag">Microservices</span>
+                    <span class="skill-tag">REST APIs</span>
                     <span class="skill-tag">Maven</span>
                 </div>
             </div>
             <div class="skill-category">
-                <h3>Tools &amp; Others</h3>
+                <h3>Architecture &amp; Quality</h3>
                 <div class="skill-list">
-                    <span class="skill-tag">Bootstrap</span>
-                    <span class="skill-tag">Micro-frontend</span>
+                    <span class="skill-tag">Micro-frontends</span>
                     <span class="skill-tag">Module Federation</span>
                     <span class="skill-tag">Nx</span>
                     <span class="skill-tag">Storybook</span>
+                    <span class="skill-tag">Playwright</span>
                     <span class="skill-tag">Jasmine / Karma</span>
                     <span class="skill-tag">Postman</span>
                     <span class="skill-tag">SDD (Spec Driven Development)</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>AI Tools</h3>
+                <div class="skill-list">
                     <span class="skill-tag">Claude Code</span>
                     <span class="skill-tag">GitHub Copilot</span>
-                    <span class="skill-tag">Playwright</span>
+                    <span class="skill-tag">OpenCode</span>
+                    <span class="skill-tag">OpenRouter</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="section education">
-        <h2 class="section-title"><span class="section-number">05</span>Education</h2>
-        <div class="edu-grid">
-            <div class="edu-card reveal">
-                <h3>Master in Computer Application</h3>
-                <p class="institution">IIMT College of Engineering · Greater Noida, India</p>
-                <p class="date">08/2016 – 06/2018</p>
+    <!-- Career Journey -->
+    <section id="experience" class="section experience">
+        <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <article class="timeline-content">
+                    <div class="timeline-heading">
+                        <div><p class="timeline-company">Perforce Software</p><h3>Senior Software Engineer 1</h3></div>
+                        <p class="date">May 2025 – Present <span>Noida, India</span></p>
+                    </div>
+                </article>
             </div>
-            <div class="edu-card reveal">
-                <h3>Bachelor in Computer Application</h3>
-                <p class="institution">Rakshpal Bahadur Management Institute · Greater Noida, India</p>
-                <p class="date">08/2013 – 05/2016</p>
+            <div class="timeline-item reveal">
+                <article class="timeline-content">
+                    <div class="timeline-heading">
+                        <div><p class="timeline-company">GlobalLogic</p><h3>Senior Software Engineer</h3></div>
+                        <p class="date">Dec 2020 – May 2025 <span>Noida, India</span></p>
+                    </div>
+                </article>
+            </div>
+            <div class="timeline-item reveal">
+                <article class="timeline-content">
+                    <div class="timeline-heading">
+                        <div><p class="timeline-company">Sopra Steria</p><p class="timeline-location">Greater Noida, India</p></div>
+                    </div>
+                    <div class="role-history">
+                        <div class="role-history-item"><h4>Software Engineer</h4><p class="date">Jul 2019 – Dec 2020</p></div>
+                        <div class="role-history-item"><h4>Engineer Trainee</h4><p class="date">Jan 2018 – Jul 2019</p></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Awards -->
-    <section id="awards" class="section awards">
-        <h2 class="section-title"><span class="section-number">06</span>Awards</h2>
-        <div class="awards-grid">
-            <div class="award-card reveal">
-                <h3>Pride of the Project</h3>
-                <p class="company">GlobalLogic · Odigo</p>
-                <p class="date">07/2023</p>
+    <!-- Project contributions -->
+    <section id="projects" class="section projects">
+        <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Projects</h2>
+        <div class="projects-grid">
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Perforce Software</span><span class="project-date">May 2026 – Present</span></div>
+                <h3>Delphix DCT Core</h3>
+                <ul class="project-highlights">
+                    <li><strong>Angular 20 delivery:</strong> Develop frontend features for the DCT core product.</li>
+                    <li><strong>AI-enabled engineering workflows:</strong> Created reusable AI skills and agents to automate engineering tasks, then invoked them through pipelines for end-to-end test automation, bug triage, and issue resolution.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 20</span><span>Playwright</span><span>AI-assisted development</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">GlobalLogic</span><span class="project-date">Feb 2024 – May 2025</span></div>
+                <h3>HHAeXchange</h3>
+                <ul class="project-highlights">
+                    <li><strong>Micro-frontend architecture:</strong> Implemented a modular frontend using Module Federation and Nx.</li>
+                    <li><strong>Reusable UI foundation:</strong> Created composable Angular components and documented the library in Storybook.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 18</span><span>Module Federation</span><span>Nx</span><span>Storybook</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">GlobalLogic</span><span class="project-date">Dec 2020 – Jan 2024</span></div>
+                <h3>Odigo Supervision</h3>
+                <ul class="project-highlights">
+                    <li><strong>Performance and build optimization:</strong> Developed a reusable data table to optimize application performance and build size.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 12</span><span>Data tables</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Sopra Steria</span><span class="project-date">Mar 2020 – Dec 2020</span></div>
+                <h3>AML · Anti-Money Laundering</h3>
+                <ul class="project-highlights">
+                    <li><strong>Full-stack delivery:</strong> Built Angular 9 frontend features and Java/Spring Boot backend functionality.</li>
+                    <li><strong>Reusable UI and authentication:</strong> Developed reusable components and implemented EIDP authentication.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 9</span><span>Java</span><span>Spring Boot</span><span>EIDP</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Sopra Steria</span><span class="project-date">Jan 2020 – Mar 2020</span></div>
+                <h3>RPA Web App · Evaluation Tool</h3>
+                <ul class="project-highlights">
+                    <li><strong>Rules-driven interaction:</strong> Built drag-and-drop workflows for complex business rules and decision trees.</li>
+                    <li><strong>Data visualization:</strong> Created client-data views, including time-sequence bar charts.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 7</span><span>Workflow UI</span><span>Charts</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Sopra Steria</span><span class="project-date">May 2019</span></div>
+                <h3>PCF In LiYCA</h3>
+                <ul class="project-highlights">
+                    <li><strong>Wireframe-to-UI delivery:</strong> Built Angular 6 interfaces from client wireframes.</li>
+                    <li><strong>Backend contribution:</strong> Worked on Java/Spring Boot features.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 6</span><span>Java</span><span>Spring Boot</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Sopra Steria</span><span class="project-date">Apr 2019</span></div>
+                <h3>Valleto</h3>
+                <ul class="project-highlights">
+                    <li><strong>UI/UX implementation:</strong> Delivered interface development using Angular 6.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 6</span><span>UI/UX</span></div>
+            </article>
+            <article class="project-card reveal">
+                <div class="project-meta"><span class="project-company">Sopra Steria</span><span class="project-date">Jul 2018 – Jul 2019</span></div>
+                <h3>Operations Management</h3>
+                <ul class="project-highlights">
+                    <li><strong>Full-stack delivery:</strong> Developed Angular 5 frontend and Java/Spring Boot backend features.</li>
+                    <li><strong>Architecture and requirements:</strong> Contributed to application design and user-story analysis.</li>
+                </ul>
+                <div class="tech-tags"><span>Angular 5</span><span>Java</span><span>Spring Boot</span></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Education & Recognition -->
+    <section id="credentials" class="section credentials" aria-label="Education and recognition">
+        <div class="credentials-grid">
+            <section id="education" class="credential-panel">
+                <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Education</h2>
+                <div class="edu-grid">
+                    <article class="edu-card reveal">
+                        <h3>Master in Computer Application</h3>
+                        <p class="institution">IIMT College of Engineering · Greater Noida, India</p>
+                        <p class="date">08/2016 – 06/2018</p>
+                    </article>
+                    <article class="edu-card reveal">
+                        <h3>Bachelor in Computer Application</h3>
+                        <p class="institution">Rakshpal Bahadur Management Institute · Greater Noida, India</p>
+                        <p class="date">08/2013 – 05/2016</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="awards" class="credential-panel">
+                <h2 class="section-title"><span class="section-number" aria-hidden="true"></span>Awards</h2>
+                <div class="awards-grid">
+                    <article class="award-card reveal">
+                        <h3>Pride of the Project</h3>
+                        <p class="company">GlobalLogic · Odigo</p>
+                        <p class="date">07/2023</p>
+                    </article>
+                    <article class="award-card reveal">
+                        <h3>The League Extraordinaire — 2022-23</h3>
+                        <p class="company">GlobalLogic</p>
+                        <p class="date">01/2023</p>
+                    </article>
+                    <article class="award-card reveal">
+                        <h3>Spot Award</h3>
+                        <p class="company">GlobalLogic</p>
+                        <p class="date">07/2024, 11/2023, 11/2021, 03/2021</p>
+                    </article>
+                    <article class="award-card reveal">
+                        <h3>Einstein Award</h3>
+                        <p class="company">Sopra Steria</p>
+                        <p class="date">08/2020</p>
+                    </article>
+                    <article class="award-card reveal">
+                        <h3>Solitaire Award</h3>
+                        <p class="company">Sopra Steria</p>
+                        <p class="date">05/2019</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+        <div class="contact-panel">
+            <div>
+                <p class="contact-kicker">Contact</p>
+                <h2 id="contact-title">Let’s talk about good engineering.</h2>
+                <p>For professional inquiries, project discussions, or collaboration, feel free to get in touch.</p>
             </div>
-            <div class="award-card reveal">
-                <h3>The League Extraordinaire — 2022-23</h3>
-                <p class="company">GlobalLogic</p>
-                <p class="date">01/2023</p>
-            </div>
-            <div class="award-card reveal">
-                <h3>Spot Award</h3>
-                <p class="company">GlobalLogic</p>
-                <p class="date">07/2024, 11/2023, 11/2021, 03/2021</p>
-            </div>
-            <div class="award-card reveal">
-                <h3>Einstein Award</h3>
-                <p class="company">Sopra Steria</p>
-                <p class="date">08/2020</p>
-            </div>
-            <div class="award-card reveal">
-                <h3>Solitaire Award</h3>
-                <p class="company">Sopra Steria</p>
-                <p class="date">05/2019</p>
+            <div class="contact-links">
+                <a href="mailto:lalitgiri1711@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email Lalit</a>
+                <a href="https://linkedin.com/in/lalit-g-268510135" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> Connect on LinkedIn</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; <span id="year"></span> Lalit Giri. Built with ❤️ and deployed on GitHub Pages.</p>
+        <p>&copy; <span id="year"></span> Lalit Giri <span class="footer-separator">·</span> Built with care and deployed on GitHub Pages.</p>
+        <a class="back-to-top" href="#top">Back to top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
     </footer>
+
+    <div id="cvDownloadStatus" class="cv-download-status" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <span class="cv-download-spinner" aria-hidden="true"></span>
+        <span id="cvDownloadStatusText">Preparing your CV PDF…</span>
+    </div>
 
     <script src="js/main.js"></script>
 </body>

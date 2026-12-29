@@ -4,59 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lalit Giri — Senior Software Engineer CV</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/font-awesome/css/all.min.css">
     <style>
+        @page {
+            size: A4;
+            margin: 14mm 14mm 14mm 14mm;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #1f2937;
-            line-height: 1.5;
-            font-size: 10.5px;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1a1a1a;
+            font-size: 9.5px;
+            line-height: 1.45;
             background: #ffffff;
         }
 
         .cv-container {
-            max-width: 800px;
+            max-width: 210mm;
             margin: 0 auto;
-            padding: 20px 25px;
-            background: #ffffff;
+            padding: 0;
         }
 
         /* ---------- Header ---------- */
         .cv-header {
             text-align: center;
-            border-bottom: 2px solid #2563eb;
-            padding-bottom: 12px;
-            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 2.5px solid #2563eb;
+            margin-bottom: 18px;
         }
 
         .cv-name {
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 800;
             color: #111827;
             letter-spacing: -0.5px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .cv-title {
             font-size: 13px;
             color: #2563eb;
             font-weight: 700;
-            margin-bottom: 8px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
         }
 
         .cv-contact {
             display: flex;
             justify-content: center;
-            gap: 14px;
-            font-size: 9px;
+            gap: 16px;
+            font-size: 8.5px;
             color: #4b5563;
             flex-wrap: wrap;
         }
@@ -64,7 +68,7 @@
         .cv-contact span {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
 
         .cv-contact i {
@@ -79,21 +83,21 @@
 
         /* ---------- Sections ---------- */
         .cv-section {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .cv-section-title {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 800;
             color: #111827;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             border-bottom: 1.5px solid #2563eb;
-            padding-bottom: 3px;
-            margin-bottom: 8px;
+            padding-bottom: 4px;
+            margin-bottom: 9px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
         .cv-section-title i {
@@ -101,68 +105,85 @@
             font-size: 10px;
         }
 
-        /* ---------- About / Summary ---------- */
+        /* ---------- Professional Summary ---------- */
         .cv-summary {
-            font-size: 9.5px;
+            font-size: 9px;
             color: #374151;
             text-align: justify;
             line-height: 1.5;
         }
 
         /* ---------- Experience ---------- */
-        .cv-experience-item {
-            margin-bottom: 10px;
+        .cv-exp-item {
+            margin-bottom: 11px;
             page-break-inside: avoid;
         }
 
-        .cv-company {
-            font-size: 11px;
+        .cv-exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 2px;
+            flex-wrap: wrap;
+        }
+
+        .cv-exp-company {
+            font-size: 10.5px;
             font-weight: 700;
             color: #111827;
-            margin-bottom: 1px;
         }
 
-        .cv-role {
-            font-size: 10px;
-            font-weight: 600;
-            color: #2563eb;
-            margin-bottom: 2px;
-        }
-
-        .cv-date {
-            font-size: 8.5px;
+        .cv-exp-date {
+            font-size: 8px;
             color: #6b7280;
             font-style: italic;
-            margin-bottom: 4px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
-        .cv-project {
-            font-size: 9px;
+        .cv-exp-role {
+            font-size: 9.5px;
             font-weight: 600;
-            color: #111827;
+            color: #2563eb;
             margin-bottom: 3px;
         }
 
-        .cv-bullets {
+        .cv-exp-role-date {
+            color: #6b7280;
+            font-size: 8px;
+            font-style: italic;
+            font-weight: 500;
+            margin-left: 7px;
+        }
+
+        .cv-exp-project {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .cv-exp-bullets {
             list-style: none;
             padding-left: 2px;
         }
 
-        .cv-bullets li {
-            font-size: 9px;
+        .cv-exp-bullets li {
+            font-size: 8.5px;
             color: #374151;
             margin-bottom: 2px;
             position: relative;
-            padding-left: 10px;
+            padding-left: 11px;
             line-height: 1.4;
         }
 
-        .cv-bullets li::before {
+        .cv-exp-bullets li::before {
             content: '▪';
             position: absolute;
             left: 0;
             color: #2563eb;
-            font-size: 7px;
+            font-size: 6.5px;
             top: 1px;
         }
 
@@ -172,18 +193,45 @@
             page-break-inside: avoid;
         }
 
+        .cv-project-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 1px;
+            color: #6b7280;
+            font-size: 7.5px;
+            font-weight: 600;
+        }
+
         .cv-project-name {
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
             color: #111827;
             margin-bottom: 2px;
         }
 
-        .cv-project-desc {
+        .cv-project-bullets {
+            list-style: none;
+            margin: 0 0 3px;
+            padding-left: 2px;
+        }
+
+        .cv-project-bullets li {
             font-size: 8.5px;
             color: #374151;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
+            position: relative;
+            padding-left: 11px;
             line-height: 1.4;
+        }
+
+        .cv-project-bullets li::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-size: 6.5px;
+            top: 1px;
         }
 
         .cv-tech-tags {
@@ -193,7 +241,7 @@
         }
 
         .cv-tech-tag {
-            font-size: 7.5px;
+            font-size: 7px;
             background: #eff6ff;
             color: #2563eb;
             padding: 1px 6px;
@@ -204,8 +252,8 @@
         /* ---------- Skills ---------- */
         .cv-skills-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
         }
 
         .cv-skill-category {
@@ -213,7 +261,7 @@
         }
 
         .cv-skill-category-title {
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 800;
             color: #111827;
             margin-bottom: 4px;
@@ -228,7 +276,7 @@
         }
 
         .cv-skill-tag {
-            font-size: 8px;
+            font-size: 7.5px;
             background: #f3f4f6;
             color: #374151;
             padding: 1.5px 6px;
@@ -238,32 +286,34 @@
         }
 
         /* ---------- Education ---------- */
-        .cv-education-item {
-            margin-bottom: 10px;
+        .cv-edu-item {
+            margin-bottom: 9px;
             page-break-inside: avoid;
-            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 7px 10px;
             border-left: 3px solid #2563eb;
             background: #fafafa;
             border-radius: 0 4px 4px 0;
-        }
-
-        .cv-edu-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
             flex-wrap: wrap;
         }
 
+        .cv-edu-left {
+            flex: 1;
+            min-width: 150px;
+        }
+
         .cv-edu-degree {
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
             color: #111827;
             margin-bottom: 1px;
         }
 
         .cv-edu-institution {
-            font-size: 9px;
+            font-size: 8.5px;
             color: #2563eb;
             font-weight: 600;
         }
@@ -274,107 +324,105 @@
             font-style: italic;
             font-weight: 600;
             text-align: right;
-            min-width: 90px;
+            min-width: 110px;
         }
 
         /* ---------- Awards ---------- */
-        .cv-awards-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            page-break-inside: avoid;
+        .cv-awards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .cv-award-item {
             margin-bottom: 0;
             page-break-inside: avoid;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
             padding: 6px 10px;
-            border: 1px solid #e5e7eb;
-            border-radius: 6px;
-            background: #ffffff;
-            position: relative;
+            border-left: 3px solid #2563eb;
+            background: #fafafa;
+            border-radius: 0 4px 4px 0;
+            flex-wrap: wrap;
         }
 
-        .cv-award-item::before {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 4px;
-            height: 24px;
-            background: #2563eb;
-            border-radius: 0 2px 2px 0;
+        .cv-award-left {
+            flex: 1;
+            min-width: 150px;
         }
 
         .cv-award-title {
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             color: #111827;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
         .cv-award-company {
             font-size: 8px;
             color: #2563eb;
             font-weight: 600;
-            margin-bottom: 3px;
         }
 
         .cv-award-date {
             font-size: 7.5px;
             color: #6b7280;
-            font-weight: 600;
             font-style: italic;
-        }
-
-        @media print {
-            .cv-education-item,
-            .cv-award-item {
-                background: #ffffff !important;
-            }
-
-            .cv-award-item {
-                border-color: #d1d5db !important;
-            }
+            font-weight: 600;
+            text-align: right;
+            min-width: 110px;
         }
 
         /* ---------- Print specific ---------- */
         @media print {
             body {
-                font-size: 9.5px;
-                background: #ffffff !important;
+                font-size: 9px;
+                background: #fff !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
+                margin: 0 !important;
+                padding: 0 !important;
             }
 
             .cv-container {
-                padding: 15px 20px;
+                max-width: 100%;
+                padding: 0 !important;
             }
 
             .cv-section {
-                margin-bottom: 12px;
-                page-break-inside: avoid;
+                margin-bottom: 14px;
+                page-break-inside: auto;
             }
 
             .cv-section-title {
                 page-break-after: avoid;
             }
 
-            .cv-experience-item,
+            .cv-exp-item,
             .cv-project-item,
-            .cv-education-item,
+            .cv-edu-item,
             .cv-award-item {
                 page-break-inside: avoid;
             }
 
+            .cv-edu-item,
+            .cv-award-item {
+                background: #fff !important;
+            }
+
+            .cv-award-item {
+                border-color: #d1d5db !important;
+            }
+
             a {
-                color: #111827 !important;
+                color: #1a1a1a !important;
                 text-decoration: none;
             }
 
             .cv-contact a {
-                color: #374151 !important;
+                color: #4b5563 !important;
             }
         }
     </style>
@@ -400,131 +448,37 @@
     <section class="cv-section">
         <h2 class="cv-section-title"><i class="fas fa-user"></i> Professional Summary</h2>
         <p class="cv-summary">
-            Full-Stack Developer with <strong>8+ years of experience</strong>. Specialized in <strong>Angular</strong> of hands-on front-end development, creating dynamic, responsive UIs. Proficient in <strong>Java and Spring Boot</strong> with back-end experience, focusing on microservices and scalable applications. Practicing modern AI-assisted development with <strong>Claude Code</strong> and <strong>GitHub Copilot</strong> to accelerate feature delivery, and experienced in writing <strong>Playwright end-to-end automation test cases</strong> for reliable web UI verification. A strong problem-solver and team player, committed to continuous learning and staying updated with industry trends.
+            Frontend-focused Senior Software Engineer with <strong>8+ years of experience</strong> delivering enterprise web applications across data management, homecare, contact-center, and financial-services domains. Core experience includes <strong>Angular</strong>, React, and backend development with <strong>Java/Spring Boot</strong>, with familiarity in Node.js and NestJS. Practicing modern AI-assisted development with Claude Code and GitHub Copilot to accelerate feature delivery. Experienced in writing Playwright end-to-end tests for reliable web UI verification. I bring a problem-solving mindset, collaborate effectively with teams, and stay committed to continuous learning and staying current with industry trends.
         </p>
     </section>
 
-    <!-- Experience -->
+    <!-- Work Experience: employer and role timeline; project detail is listed once below. -->
     <section class="cv-section">
         <h2 class="cv-section-title"><i class="fas fa-briefcase"></i> Work Experience</h2>
 
-        <div class="cv-experience-item">
-            <div class="cv-company">Perforce Software (Delphix)</div>
-            <div class="cv-role">Senior Software Engineer 1</div>
-            <div class="cv-date">05/2025 – Present · Noida</div>
-            <div class="cv-project"><strong>Project:</strong> Delphix (DCT core)</div>
-            <ul class="cv-bullets">
-                <li>Frontend development with Angular 20.</li>
-                <li>AI-assisted development using <strong>Claude Code</strong> for feature implementation and <strong>GitHub Copilot</strong> for code suggestions, accelerating delivery on the Delphix DCT core product.</li>
-                <li>Wrote <strong>Playwright end-to-end automation test cases</strong> to verify critical web UI flows and prevent regressions.</li>
-            </ul>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-company">GlobalLogic</div>
-            <div class="cv-role">Senior Software Engineer</div>
-            <div class="cv-date">12/2020 – 05/2025 · Noida, India</div>
-            <div class="cv-project"><strong>Project:</strong> HHAeXchange · Odigo Supervision</div>
-            <ul class="cv-bullets">
-                <li>Frontend development with Angular 18.</li>
-                <li>Implemented micro-frontend using module-federation and Nx.</li>
-                <li>Created a reusable composable component library using Angular and Storybook for documentation.</li>
-                <li>Frontend development with Angular 12.</li>
-                <li>Developed reusable data-table to optimize performance and build size.</li>
-            </ul>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-company">Sopra Steria</div>
-            <div class="cv-role">Software Engineer</div>
-            <div class="cv-date">07/2019 – 12/2020 · Noida, India</div>
-            <div class="cv-project"><strong>Project:</strong> AML (Anti Money Laundering) · RPA Web App</div>
-            <ul class="cv-bullets">
-                <li>Front-end development with Angular 9; back-end with Java and Spring Boot.</li>
-                <li>Developed reusable components to optimize build size.</li>
-                <li>Implemented authentication via EIDP.</li>
-                <li>Front-end development with Angular 7.</li>
-                <li>Developed drag &amp; drop solution for complex business scenarios with rules and decision trees.</li>
-                <li>Created multifaceted views for graphical representation of client data including time sequence bar charts.</li>
-            </ul>
-        </div>
-
-        <div class="cv-experience-item">
-            <div class="cv-company">Sopra Steria</div>
-            <div class="cv-role">Engineer Trainee</div>
-            <div class="cv-date">01/2018 – 07/2019 · Noida, India</div>
-            <div class="cv-project"><strong>Project:</strong> PCF In LiYCA · Valleto · Operations Management</div>
-            <ul class="cv-bullets">
-                <li>Front-end development with Angular 6; back-end with Java and Spring Boot.</li>
-                <li>Created UI/UX elements as per client wireframes.</li>
-                <li>UI/UX development with Angular 6.</li>
-                <li>Front-end development with Angular 5; back-end using Java and Spring Boot.</li>
-                <li>Helped design the architecture; performed user story analysis to gather requirements.</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="cv-section">
-        <h2 class="cv-section-title"><i class="fas fa-project-diagram"></i> Highlighted Projects</h2>
-
-        <div class="cv-project-item">
-            <div class="cv-project-name">Delphix (DCT core)</div>
-            <div class="cv-project-desc">Frontend development with Angular 20.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 20</span>
+        <div class="cv-exp-item">
+            <div class="cv-exp-header">
+                <div class="cv-exp-company">Perforce Software</div>
+                <div class="cv-exp-date">05/2025 – Present · Noida, India</div>
             </div>
+            <div class="cv-exp-role">Senior Software Engineer 1</div>
         </div>
 
-        <div class="cv-project-item">
-            <div class="cv-project-name">HHAeXchange</div>
-            <div class="cv-project-desc">Frontend development with Angular 18. Implemented micro-frontend using module-federation and Nx. Created a reusable composable component library using Angular and Storybook.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 18</span>
-                <span class="cv-tech-tag">Module Federation</span>
-                <span class="cv-tech-tag">Nx</span>
-                <span class="cv-tech-tag">Storybook</span>
+        <div class="cv-exp-item">
+            <div class="cv-exp-header">
+                <div class="cv-exp-company">GlobalLogic</div>
+                <div class="cv-exp-date">12/2020 – 05/2025 · Noida, India</div>
             </div>
+            <div class="cv-exp-role">Senior Software Engineer</div>
         </div>
 
-        <div class="cv-project-item">
-            <div class="cv-project-name">Odigo Supervision</div>
-            <div class="cv-project-desc">Frontend development with Angular 12. Developed reusable data-table to optimize performance and build size.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 12</span>
-                <span class="cv-tech-tag">Data Table</span>
+        <div class="cv-exp-item">
+            <div class="cv-exp-header">
+                <div class="cv-exp-company">Sopra Steria</div>
+                <div class="cv-exp-date">01/2018 – 12/2020 · Noida, India</div>
             </div>
-        </div>
-
-        <div class="cv-project-item">
-            <div class="cv-project-name">AML (Anti Money Laundering)</div>
-            <div class="cv-project-desc">Front-end with Angular 9; back-end with Java and Spring Boot. Developed reusable components to optimize build size. Implemented authentication via EIDP.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 9</span>
-                <span class="cv-tech-tag">Java</span>
-                <span class="cv-tech-tag">Spring Boot</span>
-                <span class="cv-tech-tag">EIDP</span>
-            </div>
-        </div>
-
-        <div class="cv-project-item">
-            <div class="cv-project-name">RPA Web App (Evaluation Tool)</div>
-            <div class="cv-project-desc">Front-end development with Angular 7. Developed drag &amp; drop solution for complex business scenarios with rules and decision trees. Created graphical views including time sequence bar charts.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 7</span>
-                <span class="cv-tech-tag">Drag &amp; Drop</span>
-                <span class="cv-tech-tag">Charts</span>
-            </div>
-        </div>
-
-        <div class="cv-project-item">
-            <div class="cv-project-name">PCF In LiYCA</div>
-            <div class="cv-project-desc">Front-end development with Angular 6. Back-end with Java and Spring Boot. Created UI/UX elements as per client wireframes.</div>
-            <div class="cv-tech-tags">
-                <span class="cv-tech-tag">Angular 6</span>
-                <span class="cv-tech-tag">Java</span>
-                <span class="cv-tech-tag">Spring Boot</span>
-            </div>
+            <div class="cv-exp-role">Software Engineer <span class="cv-exp-role-date">07/2019 – 12/2020</span></div>
+            <div class="cv-exp-role">Engineer Trainee <span class="cv-exp-role-date">01/2018 – 07/2019</span></div>
         </div>
     </section>
 
@@ -539,6 +493,7 @@
                     <span class="cv-skill-tag">HTML / CSS / SCSS</span>
                     <span class="cv-skill-tag">JavaScript</span>
                     <span class="cv-skill-tag">React.js</span>
+                    <span class="cv-skill-tag">Bootstrap</span>
                 </div>
             </div>
             <div class="cv-skill-category">
@@ -547,27 +502,116 @@
                     <span class="cv-skill-tag">Java</span>
                     <span class="cv-skill-tag">Spring Boot</span>
                     <span class="cv-skill-tag">Node.js / NestJS</span>
-                    <span class="cv-skill-tag">Micro-services</span>
-                    <span class="cv-skill-tag">RestApi</span>
+                    <span class="cv-skill-tag">Microservices</span>
+                    <span class="cv-skill-tag">REST APIs</span>
                     <span class="cv-skill-tag">Maven</span>
                 </div>
             </div>
             <div class="cv-skill-category">
-                <div class="cv-skill-category-title">Tools &amp; Others</div>
+                <div class="cv-skill-category-title">Architecture &amp; Quality</div>
                 <div class="cv-skill-list">
-                    <span class="cv-skill-tag">Bootstrap</span>
-                    <span class="cv-skill-tag">Micro-frontend</span>
+                    <span class="cv-skill-tag">Micro-frontends</span>
                     <span class="cv-skill-tag">Module Federation</span>
                     <span class="cv-skill-tag">Nx</span>
                     <span class="cv-skill-tag">Storybook</span>
+                    <span class="cv-skill-tag">Playwright</span>
                     <span class="cv-skill-tag">Jasmine / Karma</span>
                     <span class="cv-skill-tag">Postman</span>
                     <span class="cv-skill-tag">SDD</span>
-                    <span class="cv-skill-tag">Claude Code</span>
-                    <span class="cv-skill-tag">GitHub Copilot</span>
-                    <span class="cv-skill-tag">Playwright</span>
                 </div>
             </div>
+            <div class="cv-skill-category">
+                <div class="cv-skill-category-title">AI Tools</div>
+                <div class="cv-skill-list">
+                    <span class="cv-skill-tag">Claude Code</span>
+                    <span class="cv-skill-tag">GitHub Copilot</span>
+                    <span class="cv-skill-tag">OpenCode</span>
+                    <span class="cv-skill-tag">OpenRouter</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project-specific contributions appear once here, separate from employment history. -->
+    <section class="cv-section">
+        <h2 class="cv-section-title"><i class="fas fa-project-diagram"></i> Projects</h2>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Perforce Software</span><span>05/2026 – Present</span></div>
+            <div class="cv-project-name">Delphix · DCT Core</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Angular 20 delivery:</strong> Develop frontend features for DCT Core.</li>
+                <li><strong>AI-enabled engineering workflows:</strong> Created reusable AI skills and agents to automate engineering tasks, then invoked them through pipelines for end-to-end test automation, bug triage, and issue resolution.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 20</span><span class="cv-tech-tag">Playwright</span><span class="cv-tech-tag">AI-assisted development</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>GlobalLogic</span><span>02/2024 – 05/2025</span></div>
+            <div class="cv-project-name">HHAeXchange</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Micro-frontend architecture:</strong> Implemented using Module Federation and Nx.</li>
+                <li><strong>Reusable UI foundation:</strong> Created composable Angular components and documented them in Storybook.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 18</span><span class="cv-tech-tag">Module Federation</span><span class="cv-tech-tag">Nx</span><span class="cv-tech-tag">Storybook</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>GlobalLogic</span><span>12/2020 – 01/2024</span></div>
+            <div class="cv-project-name">Odigo Supervision</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Performance and build optimization:</strong> Developed a reusable data table to optimize application performance and build size.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 12</span><span class="cv-tech-tag">Data tables</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Sopra Steria</span><span>03/2020 – 12/2020</span></div>
+            <div class="cv-project-name">AML · Anti-Money Laundering</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Full-stack delivery:</strong> Built Angular 9 frontend and Java/Spring Boot backend functionality.</li>
+                <li><strong>Reusable components and authentication:</strong> Developed reusable UI components and implemented EIDP authentication.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 9</span><span class="cv-tech-tag">Java</span><span class="cv-tech-tag">Spring Boot</span><span class="cv-tech-tag">EIDP</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Sopra Steria</span><span>01/2020 – 03/2020</span></div>
+            <div class="cv-project-name">RPA Web App · Evaluation Tool</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Rules-driven workflows:</strong> Built drag-and-drop interactions for complex business rules and decision trees.</li>
+                <li><strong>Visualization:</strong> Created client-data views with time-sequence bar charts.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 7</span><span class="cv-tech-tag">Workflow UI</span><span class="cv-tech-tag">Charts</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Sopra Steria</span><span>05/2019</span></div>
+            <div class="cv-project-name">PCF In LiYCA</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Wireframe-to-UI delivery:</strong> Built Angular 6 interfaces from client wireframes.</li>
+                <li><strong>Backend contribution:</strong> Worked on Java/Spring Boot features.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 6</span><span class="cv-tech-tag">Java</span><span class="cv-tech-tag">Spring Boot</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Sopra Steria</span><span>04/2019</span></div>
+            <div class="cv-project-name">Valleto</div>
+            <ul class="cv-project-bullets">
+                <li><strong>UI/UX implementation:</strong> Delivered interface development using Angular 6.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 6</span><span class="cv-tech-tag">UI/UX</span></div>
+        </div>
+
+        <div class="cv-project-item">
+            <div class="cv-project-meta"><span>Sopra Steria</span><span>07/2018 – 07/2019</span></div>
+            <div class="cv-project-name">Operations Management</div>
+            <ul class="cv-project-bullets">
+                <li><strong>Full-stack delivery:</strong> Developed Angular 5 frontend and Java/Spring Boot backend features.</li>
+                <li><strong>Architecture and requirements:</strong> Contributed to application design and user-story analysis.</li>
+            </ul>
+            <div class="cv-tech-tags"><span class="cv-tech-tag">Angular 5</span><span class="cv-tech-tag">Java</span><span class="cv-tech-tag">Spring Boot</span></div>
         </div>
     </section>
 
@@ -575,24 +619,20 @@
     <section class="cv-section">
         <h2 class="cv-section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
 
-        <div class="cv-education-item">
-            <div class="cv-edu-row">
-                <div>
-                    <div class="cv-edu-degree">Master in Computer Application</div>
-                    <div class="cv-edu-institution">IIMT College of Engineering · Greater Noida, India</div>
-                </div>
-                <div class="cv-edu-date">08/2016 – 06/2018</div>
+        <div class="cv-edu-item">
+            <div class="cv-edu-left">
+                <div class="cv-edu-degree">Master in Computer Application</div>
+                <div class="cv-edu-institution">IIMT College of Engineering · Greater Noida, India</div>
             </div>
+            <div class="cv-edu-date">08/2016 – 06/2018</div>
         </div>
 
-        <div class="cv-education-item">
-            <div class="cv-edu-row">
-                <div>
-                    <div class="cv-edu-degree">Bachelor in Computer Application</div>
-                    <div class="cv-edu-institution">Rakshpal Bahadur Management Institute · Greater Noida, India</div>
-                </div>
-                <div class="cv-edu-date">08/2013 – 05/2016</div>
+        <div class="cv-edu-item">
+            <div class="cv-edu-left">
+                <div class="cv-edu-degree">Bachelor in Computer Application</div>
+                <div class="cv-edu-institution">Rakshpal Bahadur Management Institute · Greater Noida, India</div>
             </div>
+            <div class="cv-edu-date">08/2013 – 05/2016</div>
         </div>
     </section>
 
@@ -600,35 +640,45 @@
     <section class="cv-section">
         <h2 class="cv-section-title"><i class="fas fa-trophy"></i> Awards</h2>
 
-        <div class="cv-awards-grid">
+        <div class="cv-awards-list">
 
             <div class="cv-award-item">
-                <div class="cv-award-title">Pride of the Project</div>
-                <div class="cv-award-company">GlobalLogic · Odigo</div>
+                <div class="cv-award-left">
+                    <div class="cv-award-title">Pride of the Project</div>
+                    <div class="cv-award-company">GlobalLogic · Odigo</div>
+                </div>
                 <div class="cv-award-date">07/2023</div>
             </div>
 
             <div class="cv-award-item">
-                <div class="cv-award-title">The League Extraordinaire — 2022-23</div>
-                <div class="cv-award-company">GlobalLogic</div>
+                <div class="cv-award-left">
+                    <div class="cv-award-title">The League Extraordinaire — 2022-23</div>
+                    <div class="cv-award-company">GlobalLogic</div>
+                </div>
                 <div class="cv-award-date">01/2023</div>
             </div>
 
             <div class="cv-award-item">
-                <div class="cv-award-title">Spot Award</div>
-                <div class="cv-award-company">GlobalLogic</div>
+                <div class="cv-award-left">
+                    <div class="cv-award-title">Spot Award</div>
+                    <div class="cv-award-company">GlobalLogic</div>
+                </div>
                 <div class="cv-award-date">07/2024 · 11/2023 · 11/2021 · 03/2021</div>
             </div>
 
             <div class="cv-award-item">
-                <div class="cv-award-title">Einstein Award</div>
-                <div class="cv-award-company">Sopra Steria</div>
+                <div class="cv-award-left">
+                    <div class="cv-award-title">Einstein Award</div>
+                    <div class="cv-award-company">Sopra Steria</div>
+                </div>
                 <div class="cv-award-date">08/2020</div>
             </div>
 
             <div class="cv-award-item">
-                <div class="cv-award-title">Solitaire Award</div>
-                <div class="cv-award-company">Sopra Steria</div>
+                <div class="cv-award-left">
+                    <div class="cv-award-title">Solitaire Award</div>
+                    <div class="cv-award-company">Sopra Steria</div>
+                </div>
                 <div class="cv-award-date">05/2019</div>
             </div>
 
