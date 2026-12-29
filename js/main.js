@@ -330,7 +330,8 @@
             frame.style.height = `${contentHeight}px`;
 
             const options = {
-                margin: [10, 10, 10, 10],
+                // A scalar avoids cross-realm array validation in the iframe's jsPDF instance.
+                margin: 10,
                 filename: 'Lalit_Giri_CV.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2, logging: false, letterRendering: true, useCORS: true },
